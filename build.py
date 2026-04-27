@@ -2,7 +2,9 @@
 import argparse
 import sys
 from pathlib import Path
+from datetime import datetime
 from generator import StaticSiteGenerator
+from generator.server import PreviewServer
 
 
 def main():
@@ -41,6 +43,19 @@ Examples:
         choices=['default', 'minimalist', 'techblog', 'documentation', 'portfolio',  'magazine', 'landing', 'creative', 'personalblog', 'inkwell',  'futuristic', 'monochrome', 'oasis', 'retrowave','serenity', 'dark-nebula', 'vibrant-grid', 'eco-green', 'luxury-gold',  'cyberpunk','brutalist', 'oceanic', 'autumn-whisper', 'neon-night'],
         help='Template theme to use (default: from config.yaml or "default")'
     )
+
+    parser.add_argument(
+        '--serve', '-s',
+        action='store_true',
+        help='Start a local preview server with live reload'
+    )
+
+    parser.add_argument(
+        '--port', '-p',
+        type=int,
+        default=8000,
+        help='Port for the preview server (default: 8000)'
+    )
     
     args = parser.parse_args()
     
@@ -67,12 +82,23 @@ Examples:
             template=template
         )
         
-        generator.build()
-        
-        print("\n" + "="*50)
-        print("Build completed successfully!")
-        print("="*50)
-        print(f"\nYour static site is ready in: {args.output}/")
+        if args.serve:
+            def rebuild():
+                print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Change detected, rebuilding...")
+                generator.build()
+            
+            # Initial build
+            generator.build()
+            
+            server = PreviewServer(site_dir=args.output, port=args.port)
+            server.serve(generator_callback=rebuild, input_dir=args.input)
+        else:
+            generator.build()
+            
+            print("\n" + "="*50)
+            print("Build completed successfully!")
+            print("="*50)
+            print(f"\nYour static site is ready in: {args.output}/")
         print("\nNext steps:")
         print(f"  1. Open {args.output}/index.html in your browser")
         print(f"  2. Deploy the '{args.output}' directory to:")

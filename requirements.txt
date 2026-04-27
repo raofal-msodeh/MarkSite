@@ -18,6 +18,10 @@ beautifulsoup4>=4.14.2
 # Configuration
 PyYAML>=6.0.3
 
+# Development and Preview
+livereload>=2.7.1
+watchdog>=6.0.0
+
 # Web server (for production deployment)
 gunicorn>=23.0.0
 
