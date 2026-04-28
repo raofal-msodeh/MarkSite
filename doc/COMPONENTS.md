@@ -504,38 +504,27 @@ Version {{< badge text="2.0" variant="primary" />}}
 
 ## Component Best Practices
 
+To ensure your MarkSite content is effective, user-friendly, and maintainable, consider the following best practices when utilizing components:
+
 ### 1. Accessibility
 
-- Use descriptive button text
-- Provide meaningful alert messages
-- Use semantic heading levels in cards
-- Ensure sufficient color contrast
+Accessibility is paramount for creating inclusive web experiences. When using components, always strive to make them accessible to all users, including those with disabilities. This involves using **descriptive button text** that clearly indicates the action, providing **meaningful alert messages** that convey necessary information without ambiguity, employing **semantic heading levels in cards** to maintain a logical document outline, and ensuring **sufficient color contrast** for readability. Adhering to these guidelines helps users with screen readers and other assistive technologies navigate and understand your content effectively.
 
 ### 2. Performance
 
-- Minimize nested components
-- Use appropriate component for the task
-- Avoid excessive tabs/collapsibles on one page
+Optimizing for performance ensures a fast and responsive website, which is crucial for user engagement and SEO. To achieve this, it's advisable to **minimize nested components** where possible, as deeply nested structures can increase rendering time. Always **use the appropriate component for the task** at hand; for instance, don't use a complex card component when a simple text block suffices. Additionally, **avoid excessive tabs/collapsibles on a single page**, as loading too much hidden content can impact initial page load times.
 
 ### 3. Content Organization
 
-- Group related content in cards
-- Use tabs for alternative content (e.g., different code languages)
-- Use collapsibles for supplementary information (FAQs, details)
+Well-organized content improves readability and helps users quickly find the information they need. **Group related content in cards** to create visually distinct sections and enhance scannability. **Use tabs for alternative content**, such as different code languages for a single example or varying perspectives on a topic, allowing users to switch between views easily. For **supplementary information like FAQs or detailed explanations, utilize collapsibles** to keep the main content concise while providing options for deeper dives.
 
 ### 4. Visual Hierarchy
 
-- Use hero components for page introductions
-- Use alerts for important messages
-- Use badges sparingly for highlights
-- Maintain consistent button variants throughout site
+Establishing a clear visual hierarchy guides the user's eye and highlights important information. **Use hero components for page introductions** to immediately capture attention and convey the main message. **Employ alerts for important messages** that require immediate user awareness, such as warnings or success notifications. **Use badges sparingly for highlights** or to categorize content, ensuring they draw attention without overwhelming the design. Finally, **maintain consistent button variants throughout your site** to create a predictable and intuitive user interface.
 
 ### 5. Code Examples
 
-- Always specify language for code blocks
-- Use descriptive titles for code samples
-- Enable copy button for user convenience
-- Keep code samples concise
+Effective code examples are vital for technical documentation. Always **specify the language for code blocks** using the `language` parameter in the `code` component, which enables accurate syntax highlighting and improves readability. **Use descriptive titles for code samples** to give context and make them easily identifiable. **Enable the copy button for user convenience** so they can quickly grab code snippets. Lastly, **keep code samples concise** and focused on demonstrating a single concept to avoid overwhelming the reader.
 
 ### 6. Common Patterns
 
