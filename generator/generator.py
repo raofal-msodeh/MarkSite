@@ -18,6 +18,9 @@ class StaticSiteGenerator:
         self.input_dir = Path(input_dir)
         self.output_dir = Path(output_dir)
         self.config = self.load_config(config_file)
+        self.base_url = self.config.get('base_url', '/')
+        if not self.base_url.endswith('/'):
+            self.base_url += '/'
         self.template = template
         self.cache_dir = Path('.cache')
         self.cache_dir.mkdir(exist_ok=True)
@@ -150,7 +153,7 @@ class StaticSiteGenerator:
     
     def get_url_path(self, output_path):
         rel_path = output_path.relative_to(self.output_dir)
-        url_path = '/' + str(rel_path.parent).replace('\\', '/')
+        url_path = self.base_url + str(rel_path.parent).replace('\\', '/')
         if url_path.endswith('/'):
             return url_path
         return url_path + '/'
@@ -162,7 +165,8 @@ class StaticSiteGenerator:
             page=page_data,
             config=self.config,
             site_name=self.config['site_name'],
-            site_description=self.config['site_description']
+            site_description=self.config["site_description"],
+            base_url=self.base_url
         )
         
         output_path = page_data['output_path']
@@ -199,7 +203,8 @@ class StaticSiteGenerator:
         html = template.render(
             components=components,
             config=self.config,
-            site_name=self.config['site_name']
+            site_name=self.config["site_name"],
+            base_url=self.base_url
         )
         
         pattern_path = self.output_dir / 'pattern-library' / 'index.html'
@@ -231,7 +236,7 @@ class StaticSiteGenerator:
         sitemap_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
         sitemap_lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
         
-        base_url = self.config.get('site_url', 'https://example.com').rstrip('/')
+        base_url = self.config.get('site_url', 'https://example.com').rstrip('/') + self.base_url.rstrip('/')
         
         for page in self.pages:
             sitemap_lines.append('  <url>')

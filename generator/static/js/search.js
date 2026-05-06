@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let searchIndex = null;
     let lunrIndex = null;
     
-    fetch('/static/js/search-index.json')
+    fetch(`${BASE_URL}static/js/search-index.json`)
         .then(response => response.json())
         .then(data => {
             searchIndex = data;

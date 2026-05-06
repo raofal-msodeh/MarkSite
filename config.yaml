@@ -1,8 +1,9 @@
 site_name: "Static Site Generator"
 site_description: "A modern, component-based static site generator built with Flask"
 site_url: "https://example.com"
+base_url: "/" # Base URL for site assets and links (e.g., "/my-repo/")
 
-# Template: Choose from 'default', 'minimalist', 'techblog', 'documentation', or 'portfolio'
+# Template: Choose from 'default', 'minimalist', 'techblog', 'documentation', 'portfolio', 'magazine', 'landing', 'creative', 'personalblog', 'inkwell', 'futuristic', 'monochrome', 'oasis', 'retrowave', 'serenity', 'dark-nebula', 'vibrant-grid', 'eco-green', 'luxury-gold', 'cyberpunk', 'brutalist', 'oceanic', 'autumn-whisper', 'neon-night'
 template: "default"
 
 theme:
